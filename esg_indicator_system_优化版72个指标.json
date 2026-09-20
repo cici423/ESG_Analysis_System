@@ -1,0 +1,1378 @@
+{
+  "total_indicators": 72,
+  "dimension_summary": {
+    "E": 25,
+    "S": 24,
+    "G": 23
+  },
+  "indicators": [
+    {
+      "id": "E01",
+      "name": "温室气体排放总量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨CO₂e",
+      "description": "范围1+2+3温室气体排放总量",
+      "keywords": ["温室气体", "GHG", "碳排放", "CO2e", "Scope", "范围排放"],
+      "extraction_rule": "提取数值+单位，优先表格，其次正文，保留范围说明",
+      "example": "125,000 吨CO₂e",
+      "positive_examples": [
+        "报告期内温室气体排放总量为125,000吨CO₂e，较上年下降8.5%",
+        "碳排放总量：范围1+2+3合计118,500吨CO₂e"
+      ],
+      "negative_examples": [
+        "未提及温室气体排放相关数据",
+        "报告仅披露能耗数据，未核算温室气体排放量"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "范围1排放量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨CO₂e",
+      "description": "直接温室气体排放（自有设施燃烧、车辆等）",
+      "keywords": ["范围1", "Scope 1", "直接排放", "燃烧排放"],
+      "extraction_rule": "提取明确标注范围1的数值",
+      "example": "45,000 吨CO₂e",
+      "positive_examples": [
+        "范围1排放量为45,000吨CO₂e，主要由固定燃烧源产生",
+        "直接温室气体排放（范围1）：42,300吨CO₂e"
+      ],
+      "negative_examples": [
+        "未披露范围1排放数据",
+        "报告仅提及范围2排放，未提供范围1信息"
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "范围2排放量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨CO₂e",
+      "description": "外购电力、蒸汽产生的间接排放",
+      "keywords": ["范围2", "Scope 2", "外购电力", "间接排放"],
+      "extraction_rule": "提取明确标注范围2的数值",
+      "example": "68,000 吨CO₂e",
+      "positive_examples": [
+        "范围2排放量68,000吨CO₂e，其中电力排放占比85%",
+        "外购电力间接排放（范围2）：65,200吨CO₂e"
+      ],
+      "negative_examples": [
+        "未披露范围2排放数据",
+        "范围2排放核算方法未明确"
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "范围3排放量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨CO₂e",
+      "description": "价值链其他间接排放",
+      "keywords": ["范围3", "Scope 3", "价值链", "上下游"],
+      "extraction_rule": "提取明确标注范围3的数值，注意可能分项列出",
+      "example": "12,000 吨CO₂e",
+      "positive_examples": [
+        "范围3排放量12,000吨CO₂e，涵盖15个类别",
+        "供应链及下游范围3排放：11,500吨CO₂e"
+      ],
+      "negative_examples": [
+        "未披露范围3排放数据",
+        "范围3排放部分披露，未覆盖全部类别"
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "能源消耗总量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨标煤或兆瓦时",
+      "description": "年度总能源消耗量（含电、气、油等）",
+      "keywords": ["能源消耗", "能耗", "总能耗", "用电量", "用气量"],
+      "extraction_rule": "优先提取汇总表中的总量，注意单位换算",
+      "example": "58,000 吨标煤",
+      "positive_examples": [
+        "年度能源消耗总量58,000吨标煤，同比下降5.2%",
+        "总能耗：电力25,000MWh+天然气800万立方米"
+      ],
+      "negative_examples": [
+        "未披露总能源消耗数据",
+        "仅披露用电量，未提供综合能耗数据"
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "可再生能源占比",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "可再生能源占总能耗比例",
+      "keywords": ["可再生能源", "清洁能源", "光伏", "风电", "占比"],
+      "extraction_rule": "提取百分比数值，注意是否有明确分母说明",
+      "example": "15.3%",
+      "positive_examples": [
+        "可再生能源占总能耗15.3%，其中光伏发电8,500MWh",
+        "清洁能源使用比例达到15.3%，同比增长3.5个百分点"
+      ],
+      "negative_examples": [
+        "未披露可再生能源使用情况",
+        "提及建设光伏项目，但未披露使用比例"
+      ]
+    },
+    {
+      "id": "E07",
+      "name": "用水总量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "立方米或万吨",
+      "description": "年度总取水量",
+      "keywords": ["用水量", "取水量", "水资源消耗", "新鲜水"],
+      "extraction_rule": "提取总用水量，区分工业用水和生活用水",
+      "example": "320,000 立方米",
+      "positive_examples": [
+        "年度总取水量320,000立方米，其中工业用水280,000立方米",
+        "新鲜水取用量：32万吨"
+      ],
+      "negative_examples": [
+        "未披露取水总量数据",
+        "仅提及节水措施，未提供用水量数据"
+      ]
+    },
+    {
+      "id": "E08",
+      "name": "水循环利用率",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "水循环使用占总用水比例",
+      "keywords": ["水循环", "中水回用", "废水回用", "利用率"],
+      "extraction_rule": "提取百分比，注意是回用量/用水量",
+      "example": "68.5%",
+      "positive_examples": [
+        "水循环利用率达到68.5%，中水回用量21.9万立方米",
+        "废水回用率68.5%，超额完成年度目标"
+      ],
+      "negative_examples": [
+        "未披露水循环利用数据",
+        "提及中水处理设施，但未提供利用率数据"
+      ]
+    },
+    {
+      "id": "E09",
+      "name": "温室气体排放强度",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨CO₂e/万元营收",
+      "description": "单位营收或产量的碳排放",
+      "keywords": ["排放强度", "单位排放", "碳强度", "单位GDP"],
+      "extraction_rule": "提取强度值，注意分母说明（营收/产量）",
+      "example": "0.45 吨CO₂e/万元",
+      "positive_examples": [
+        "单位营收碳排放强度0.45吨CO₂e/万元，较上年下降12%",
+        "碳强度：每万元营业收入排放0.45吨CO₂e"
+      ],
+      "negative_examples": [
+        "未披露排放强度数据",
+        "仅披露排放总量，未计算强度指标"
+      ]
+    },
+    {
+      "id": "E10",
+      "name": "能源强度",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨标煤/万元营收",
+      "description": "单位营收或产量的能源消耗",
+      "keywords": ["能源强度", "单位能耗", "能耗强度"],
+      "extraction_rule": "提取强度值",
+      "example": "0.18 吨标煤/万元",
+      "positive_examples": [
+        "单位营收能耗0.18吨标煤/万元，同比下降8.3%",
+        "能耗强度指标：0.18吨标准煤/万元营业收入"
+      ],
+      "negative_examples": [
+        "未披露能源强度数据",
+        "仅有能耗总量，未计算单位指标"
+      ]
+    },
+    {
+      "id": "E11",
+      "name": "废水排放总量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "立方米或万吨",
+      "description": "年度废水排放量",
+      "keywords": ["废水排放", "污水排放", "外排量"],
+      "extraction_rule": "提取排放总量，注意是否区分达标/超标",
+      "example": "185,000 立方米",
+      "positive_examples": [
+        "年度废水排放总量18.5万立方米，100%达标排放",
+        "外排废水量：185,000立方米"
+      ],
+      "negative_examples": [
+        "未披露废水排放量",
+        "仅提及污水处理设施，未提供排放量数据"
+      ]
+    },
+    {
+      "id": "E12",
+      "name": "COD排放量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨",
+      "description": "化学需氧量排放总量",
+      "keywords": ["COD", "化学需氧量"],
+      "extraction_rule": "提取COD数值",
+      "example": "12.5 吨",
+      "positive_examples": [
+        "COD排放量12.5吨，同比减少15%",
+        "化学需氧量排放：12.5吨/年"
+      ],
+      "negative_examples": [
+        "未披露COD排放数据",
+        "仅提及COD去除率，未提供排放量"
+      ]
+    },
+    {
+      "id": "E13",
+      "name": "固体废弃物产生量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨",
+      "description": "年度一般固体废弃物产生量",
+      "keywords": ["固废", "一般固废", "废弃物", "固体废物"],
+      "extraction_rule": "提取一般固废量，不含危险废物",
+      "example": "3,200 吨",
+      "positive_examples": [
+        "一般固废产生量3,200吨，综合利用率92%",
+        "固体废弃物总量：3,200吨（不含危险废物）"
+      ],
+      "negative_examples": [
+        "未披露固废产生量",
+        "仅提及固废处置措施，未提供量化数据"
+      ]
+    },
+    {
+      "id": "E14",
+      "name": "危险废弃物产生量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨",
+      "description": "年度危险废弃物产生量",
+      "keywords": ["危废", "危险废物", "危险废弃物"],
+      "extraction_rule": "提取危废量，注意分类",
+      "example": "85 吨",
+      "positive_examples": [
+        "危险废物产生量85吨，全部交由有资质单位处置",
+        "危废产生：85吨，合规处置率100%"
+      ],
+      "negative_examples": [
+        "未披露危废产生量",
+        "仅提及危废管理措施，未提供数据"
+      ]
+    },
+    {
+      "id": "E15",
+      "name": "废弃物综合利用率",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "固废综合利用占比",
+      "keywords": ["综合利用率", "固废利用", "处置率"],
+      "extraction_rule": "提取百分比，区分一般固废/危废",
+      "example": "92.3%",
+      "positive_examples": [
+        "固废综合利用率92.3%，超额完成90%的目标",
+        "废弃物资源化利用率：92.3%"
+      ],
+      "negative_examples": [
+        "未披露固废利用率",
+        "仅提及固废处置方式，未计算利用率"
+      ]
+    },
+    {
+      "id": "E16",
+      "name": "环保投入总额",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "万元",
+      "description": "年度环保相关资金投入",
+      "keywords": ["环保投入", "环境投资", "环保支出", "环保费用"],
+      "extraction_rule": "提取总金额，注意是否含资本性支出",
+      "example": "8,500 万元",
+      "positive_examples": [
+        "年度环保投入8,500万元，其中环保设施改造投入5,200万元",
+        "环境投资总额：8,500万元"
+      ],
+      "negative_examples": [
+        "未披露环保投入金额",
+        "仅定性描述环保措施，未提供投资数据"
+      ]
+    },
+    {
+      "id": "E17",
+      "name": "环境事故次数",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "次",
+      "description": "年度环境污染事件发生次数",
+      "keywords": ["环境事故", "污染事件", "环境违规", "环境处罚"],
+      "extraction_rule": "提取事故数量，注意分级说明",
+      "example": "0 次",
+      "positive_examples": [
+        "报告期内未发生环境事故或污染事件",
+        "环境事故：0次，连续5年零事故"
+      ],
+      "negative_examples": [
+        "未披露环境事故情况",
+        "发生环境事故但未在报告中披露"
+      ]
+    },
+    {
+      "id": "E18",
+      "name": "SO2排放量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨",
+      "description": "二氧化硫排放总量",
+      "keywords": ["SO2", "二氧化硫", "硫氧化物"],
+      "extraction_rule": "提取SO2排放值",
+      "example": "28.5 吨",
+      "positive_examples": [
+        "SO2排放量28.5吨，同比减少20%",
+        "二氧化硫排放：28.5吨/年"
+      ],
+      "negative_examples": [
+        "未披露SO2排放数据",
+        "仅提及脱硫设施，未提供排放量"
+      ]
+    },
+    {
+      "id": "E19",
+      "name": "NOx排放量",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨",
+      "description": "氮氧化物排放总量",
+      "keywords": ["NOx", "氮氧化物"],
+      "extraction_rule": "提取NOx排放值",
+      "example": "42.3 吨",
+      "positive_examples": [
+        "NOx排放量42.3吨，同比下降15%",
+        "氮氧化物排放：42.3吨/年"
+      ],
+      "negative_examples": [
+        "未披露NOx排放数据",
+        "仅提及脱硝设施运行情况"
+      ]
+    },
+    {
+      "id": "E20",
+      "name": "绿色建筑面积",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "平方米",
+      "description": "获得绿色建筑认证的建筑面积",
+      "keywords": ["绿色建筑", "LEED", "WELL", "绿色认证"],
+      "extraction_rule": "提取面积，注意认证类型",
+      "example": "125,000 平方米",
+      "positive_examples": [
+        "绿色建筑面积125,000平方米，包括3栋LEED金级建筑",
+        "获得绿色建筑认证面积：12.5万平方米"
+      ],
+      "negative_examples": [
+        "未披露绿色建筑认证情况",
+        "提及节能建筑，但未说明是否获得认证"
+      ]
+    },
+    {
+      "id": "E21",
+      "name": "气候风险识别与评估",
+      "category": "E",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "是否开展气候相关风险识别、评估与管理（TCFD）",
+      "keywords": ["气候风险", "TCFD", "物理风险", "转型风险", "情景分析"],
+      "extraction_rule": "提取是否开展风险评估、风险类型、应对措施",
+      "example": "按照TCFD框架开展气候风险识别，识别出12项主要风险",
+      "positive_examples": [
+        "开展TCFD气候情景分析，识别高温极端天气对生产设施的物理风险",
+        "建立气候风险管理体系，识别并评估8项转型风险和6项物理风险"
+      ],
+      "negative_examples": [
+        "未开展气候风险评估",
+        "提及气候变化影响，但未系统识别气候风险"
+      ]
+    },
+    {
+      "id": "E22",
+      "name": "碳中和目标",
+      "category": "E",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "是否制定碳中和/净零排放目标及路径",
+      "keywords": ["碳中和", "净零排放", "碳达峰", "碳目标", "减排路径"],
+      "extraction_rule": "提取目标年份、目标类型、实施路径",
+      "example": "承诺2030年前实现碳达峰，2060年前实现碳中和",
+      "positive_examples": [
+        "制定《碳中和行动方案》，承诺2030年实现运营层面碳中和",
+        "设定2050年实现净零排放目标，已明确减排路径和时间表"
+      ],
+      "negative_examples": [
+        "未制定碳中和目标",
+        "仅提及关注气候变化，未设定具体目标"
+      ]
+    },
+    {
+      "id": "E23",
+      "name": "生物多样性保护",
+      "category": "E",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "生物多样性保护措施与投入情况",
+      "keywords": ["生物多样性", "生态系统", "物种保护", "栖息地", "自然保护区"],
+      "extraction_rule": "提取保护措施、保护区面积、生态恢复投入",
+      "example": "实施生态修复项目，保护周边50公顷湿地",
+      "positive_examples": [
+        "开展生物多样性调查，识别并保护厂区周边8种受保护物种",
+        "投入300万元用于生态修复，恢复植被面积20公顷"
+      ],
+      "negative_examples": [
+        "未提及生物多样性保护",
+        "仅提及环境保护，未涉及生物多样性"
+      ]
+    },
+    {
+      "id": "E24",
+      "name": "土壤污染防控",
+      "category": "E",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "土壤污染监测与治理措施",
+      "keywords": ["土壤污染", "土壤监测", "土壤修复", "地下水", "场地调查"],
+      "extraction_rule": "提取监测频率、污染治理措施、修复投入",
+      "example": "每年开展土壤和地下水监测，未发现污染",
+      "positive_examples": [
+        "实施土壤污染隐患排查，对重点区域开展季度监测",
+        "累计投入500万元用于土壤修复，完成2个地块治理"
+      ],
+      "negative_examples": [
+        "未披露土壤污染防控情况",
+        "仅提及环保合规，未涉及土壤污染"
+      ]
+    },
+    {
+      "id": "E25",
+      "name": "塑料减量与回收",
+      "category": "E",
+      "type": "Quantitative",
+      "unit": "吨或%",
+      "description": "塑料废弃物减量与回收使用情况",
+      "keywords": ["塑料减量", "塑料回收", "限塑", "可降解", "一次性塑料"],
+      "extraction_rule": "提取减少量、回收量、替代比例",
+      "example": "塑料使用量减少120吨，回收利用率45%",
+      "positive_examples": [
+        "实施塑料减量计划，一次性塑料使用量同比减少30%",
+        "回收塑料包装材料85吨，回收利用率达到45%"
+      ],
+      "negative_examples": [
+        "未披露塑料使用数据",
+        "仅提及减少包装，未提供量化指标"
+      ]
+    },
+    {
+      "id": "S01",
+      "name": "员工总数",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "人",
+      "description": "年末在职员工总数",
+      "keywords": ["员工总数", "在岗员工", "职工人数", "用工人数"],
+      "extraction_rule": "提取年末总数，区分正式/劳务派遣",
+      "example": "12,500 人",
+      "positive_examples": [
+        "年末在职员工12,500人，其中正式员工11,800人",
+        "员工总数：12,500人（含劳务派遣700人）"
+      ],
+      "negative_examples": [
+        "未披露员工总数",
+        "仅提及人员变化趋势，未提供具体数量"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "女性员工占比",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "女性员工占员工总数比例",
+      "keywords": ["女性员工", "女职工", "性别比例", "女性占比"],
+      "extraction_rule": "提取百分比，注意是女性/总数",
+      "example": "32.5%",
+      "positive_examples": [
+        "女性员工4,062人，占员工总数的32.5%",
+        "性别比例：女性32.5%，男性67.5%"
+      ],
+      "negative_examples": [
+        "未披露性别构成数据",
+        "仅提及女性员工数量，未提供占比"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "管理层女性占比",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "女性高管/管理者占比",
+      "keywords": ["女性高管", "女性管理者", "管理层女性", "女性董事"],
+      "extraction_rule": "提取管理层中女性的百分比",
+      "example": "18.3%",
+      "positive_examples": [
+        "高级管理人员中女性占比18.3%，共4人",
+        "管理层性别比例：女性18.3%，男性81.7%"
+      ],
+      "negative_examples": [
+        "未披露管理层性别构成",
+        "仅提及重视女性发展，未提供数据"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "员工流失率",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "年度员工主动离职率",
+      "keywords": ["流失率", "离职率", "员工流失", "离职人数"],
+      "extraction_rule": "提取百分比，注意是主动离职/期初人数",
+      "example": "8.7%",
+      "positive_examples": [
+        "年度员工流失率8.7%，同比下降1.2个百分点",
+        "主动离职率：8.7%（主动离职1,087人/期初12,500人）"
+      ],
+      "negative_examples": [
+        "未披露员工流失率",
+        "仅提及招聘数量，未提供流失数据"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "人均培训时长",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "小时/人",
+      "description": "年度员工平均培训时长",
+      "keywords": ["培训时长", "培训小时", "人均培训", "培训天数"],
+      "extraction_rule": "提取人均值，注意单位换算",
+      "example": "48 小时/人",
+      "positive_examples": [
+        "人均培训时长48小时，培训覆盖率100%",
+        "员工年度培训：48小时/人，共60万小时"
+      ],
+      "negative_examples": [
+        "未披露人均培训时长",
+        "仅提及培训项目，未提供时长数据"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "培训覆盖率",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "参与培训员工占比",
+      "keywords": ["培训覆盖率", "参训率", "培训参与"],
+      "extraction_rule": "提取百分比",
+      "example": "95.2%",
+      "positive_examples": [
+        "培训覆盖率95.2%，11,900名员工参加年度培训",
+        "培训参与率：95.2%"
+      ],
+      "negative_examples": [
+        "未披露培训覆盖率",
+        "仅提及培训费用，未提供覆盖数据"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "工伤事故率",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "工伤事故占总工时比例",
+      "keywords": ["工伤事故", "安全事故", "工伤率", "安全事件"],
+      "extraction_rule": "提取事故率，注意计算方式",
+      "example": "0.12%",
+      "positive_examples": [
+        "工伤事故率0.12%，远低于行业平均水平",
+        "工伤事故：15起，工伤率0.12%"
+      ],
+      "negative_examples": [
+        "未披露工伤事故率",
+        "仅提及零事故目标，未提供实际数据"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "可记录工伤事故率",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "LTIR/LTFR可记录事故率",
+      "keywords": ["可记录事故", "LTIR", "LTFR", "记录工伤"],
+      "extraction_rule": "提取符合国际标准的数值",
+      "example": "0.8‰",
+      "positive_examples": [
+        "LTIR为0.8‰，连续3年低于1‰",
+        "可记录工伤事故率：0.8/20万工时"
+      ],
+      "negative_examples": [
+        "未披露LTIR等国际标准指标",
+        "仅提及安全事故数量，未计算LTIR"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "员工满意度",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "分或%",
+      "description": "员工满意度调查得分",
+      "keywords": ["满意度", "员工满意", "敬业度", "调查得分"],
+      "extraction_rule": "提取分值或百分比",
+      "example": "85 分",
+      "positive_examples": [
+        "员工满意度85分，较上年提升3分",
+        "满意度调查得分：85/100分，满意度提升至85%"
+      ],
+      "negative_examples": [
+        "未披露员工满意度数据",
+        "仅提及开展满意度调查，未提供结果"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "劳动合同签订率",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "签订劳动合同员工占比",
+      "keywords": ["劳动合同", "合同签订", "签约率", "用工合规"],
+      "extraction_rule": "提取百分比",
+      "example": "100%",
+      "positive_examples": [
+        "劳动合同签订率100%，全员依法用工",
+        "签约率：100%，无未签合同员工"
+      ],
+      "negative_examples": [
+        "未披露劳动合同签订情况",
+        "仅提及依法用工，未提供签约率数据"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "供应商ESG审核覆盖率",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "通过ESG审核的供应商占比",
+      "keywords": ["供应商审核", "供应商评估", "供应链审核", "供应商覆盖"],
+      "extraction_rule": "提取覆盖率百分比",
+      "example": "78.5%",
+      "positive_examples": [
+        "供应商ESG审核覆盖率78.5%，核心供应商100%覆盖",
+        "通过ESG审核的供应商占78.5%"
+      ],
+      "negative_examples": [
+        "未披露供应商ESG审核情况",
+        "仅提及供应商管理，未涉及ESG审核"
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "本地采购比例",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "本地供应商采购金额占比",
+      "keywords": ["本地采购", "本地供应商", "区域采购"],
+      "extraction_rule": "提取百分比，注意本地定义",
+      "example": "62.3%",
+      "positive_examples": [
+        "本地采购比例62.3%，支持区域经济发展",
+        "区域内采购金额占比：62.3%"
+      ],
+      "negative_examples": [
+        "未披露本地采购比例",
+        "仅提及供应商来源，未提供量化数据"
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "慈善捐赠总额",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "万元",
+      "description": "年度社会捐赠总金额",
+      "keywords": ["捐赠", "慈善", "公益", "社会捐赠"],
+      "extraction_rule": "提取总金额，注意是否含物资",
+      "example": "580 万元",
+      "positive_examples": [
+        "年度社会捐赠580万元，覆盖教育、医疗等领域",
+        "慈善捐赠总额：580万元"
+      ],
+      "negative_examples": [
+        "未披露捐赠金额",
+        "仅提及公益项目，未提供捐赠数据"
+      ]
+    },
+    {
+      "id": "S14",
+      "name": "社区投入金额",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "万元",
+      "description": "社区发展项目投入总额",
+      "keywords": ["社区投入", "社区发展", "社区投资", "社区公益"],
+      "extraction_rule": "提取投入总额",
+      "example": "320 万元",
+      "positive_examples": [
+        "社区投入320万元，支持15个社区发展项目",
+        "社区发展项目投入：320万元"
+      ],
+      "negative_examples": [
+        "未披露社区投入金额",
+        "仅提及社区活动，未提供投入数据"
+      ]
+    },
+    {
+      "id": "S15",
+      "name": "客户投诉处理率",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "客户投诉及时处理占比",
+      "keywords": ["投诉处理", "客户投诉", "投诉率", "响应率"],
+      "extraction_rule": "提取处理率百分比",
+      "example": "98.5%",
+      "positive_examples": [
+        "客户投诉处理率98.5%，平均响应时间2小时",
+        "投诉及时处理率：98.5%"
+      ],
+      "negative_examples": [
+        "未披露投诉处理率",
+        "仅提及投诉数量，未提供处理率"
+      ]
+    },
+    {
+      "id": "S16",
+      "name": "产品合格率",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "产品质量检验合格率",
+      "keywords": ["产品合格率", "质量合格", "产品检验", "不良率"],
+      "extraction_rule": "提取百分比，注意是合格品/总检验",
+      "example": "99.6%",
+      "positive_examples": [
+        "产品合格率99.6%，不良率0.4%",
+        "质量检验合格率：99.6%"
+      ],
+      "negative_examples": [
+        "未披露产品合格率",
+        "仅提及质量管理体系，未提供检验数据"
+      ]
+    },
+    {
+      "id": "S17",
+      "name": "数据安全事件数",
+      "category": "S",
+      "type": "Quantitative",
+      "unit": "次",
+      "description": "年度数据泄露或安全事件次数",
+      "keywords": ["数据泄露", "安全事件", "隐私事件", "信息泄露"],
+      "extraction_rule": "提取事件数量",
+      "example": "0 次",
+      "positive_examples": [
+        "报告期内未发生数据安全事件",
+        "数据安全事件：0次"
+      ],
+      "negative_examples": [
+        "未披露数据安全事件情况",
+        "发生安全事件但未披露"
+      ]
+    },
+    {
+      "id": "S18",
+      "name": "员工多元化指数",
+      "category": "S",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "员工多样性政策与实施情况",
+      "keywords": ["多元化", "多样性", "包容性", "D&I"],
+      "extraction_rule": "提取多元化政策内容、措施、目标等描述",
+      "example": "公司建立多元化招聘机制，重点关注女性、残障人士等群体",
+      "positive_examples": [
+        "制定《多元化与包容性政策》，设立女性领导力培养计划",
+        "实施多元化招聘，重点招募女性、青年、残障人士"
+      ],
+      "negative_examples": [
+        "未提及员工多元化",
+        "仅提及性别平等，未涉及更广泛的多样性"
+      ]
+    },
+    {
+      "id": "S19",
+      "name": "员工福利覆盖情况",
+      "category": "S",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "员工福利政策及覆盖面",
+      "keywords": ["员工福利", "福利保障", "五险一金", "补充医疗"],
+      "extraction_rule": "提取福利类型、覆盖范围、福利标准等",
+      "example": "为全体员工提供五险一金、补充医疗保险、带薪年假等福利",
+      "positive_examples": [
+        "为全员提供五险一金+补充医疗+年度体检+带薪年假",
+        "福利体系覆盖：社会保险、商业保险、企业年金等"
+      ],
+      "negative_examples": [
+        "未详细披露员工福利情况",
+        "仅提及法定福利，未说明补充福利"
+      ]
+    },
+    {
+      "id": "S20",
+      "name": "供应链人权尽调",
+      "category": "S",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "供应链人权与劳工权益尽调情况",
+      "keywords": ["人权尽调", "劳工权益", "供应链人权", "童工", "强迫劳动"],
+      "extraction_rule": "提取尽调范围、覆盖比例、发现问题",
+      "example": "对核心供应商开展人权尽调，未发现强迫劳动等违规",
+      "positive_examples": [
+        "实施供应链人权尽调计划，覆盖100%核心供应商，未发现童工或强迫劳动",
+        "开展供应商劳工权益评估，审核比例80%，发现问题全部整改"
+      ],
+      "negative_examples": [
+        "未开展供应链人权尽调",
+        "仅提及供应商合规，未涉及人权议题"
+      ]
+    },
+    {
+      "id": "S21",
+      "name": "冲突矿物管理",
+      "category": "S",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "冲突矿物（钽、锡、钨、金）采购政策与尽调",
+      "keywords": ["冲突矿物", "3TG", "冲突金属", "刚果金", "钽锡钨金"],
+      "extraction_rule": "提取政策声明、尽调流程、供应商合规率",
+      "example": "建立冲突矿物政策，要求供应商提供RCOI报告",
+      "positive_examples": [
+        "制定《冲突矿物政策》，对供应商开展RCOI调查，合规率95%",
+        "按照OECD指引开展冲突矿物尽调，确保采购合规"
+      ],
+      "negative_examples": [
+        "未披露冲突矿物管理情况",
+        "仅提及环保采购，未涉及冲突矿物"
+      ]
+    },
+    {
+      "id": "S22",
+      "name": "健康与安全认证",
+      "category": "S",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "职业健康安全管理体系认证（ISO45001等）",
+      "keywords": ["ISO45001", "职业健康安全", "OHSAS18001", "安全认证"],
+      "extraction_rule": "提取认证名称、覆盖范围、认证有效期",
+      "example": "通过ISO45001职业健康安全管理体系认证",
+      "positive_examples": [
+        "通过ISO45001认证，覆盖全部生产基地",
+        "持有OHSAS18001/ISO45001认证，有效期至2028年"
+      ],
+      "negative_examples": [
+        "未获得职业健康安全认证",
+        "仅提及安全措施，未说明是否获得认证"
+      ]
+    },
+    {
+      "id": "S23",
+      "name": "产品质量管理体系认证",
+      "category": "S",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "质量管理相关认证（ISO9001、IATF16949等）",
+      "keywords": ["ISO9001", "质量体系", "IATF16949", "质量认证"],
+      "extraction_rule": "提取认证名称、覆盖范围",
+      "example": "通过ISO9001质量管理体系认证",
+      "positive_examples": [
+        "通过ISO9001、IATF16949双认证，质量体系覆盖全业务",
+        "质量管理体系：ISO9001认证，持续有效"
+      ],
+      "negative_examples": [
+        "未披露质量体系认证情况",
+        "仅提及质量目标，未说明认证状态"
+      ]
+    },
+    {
+      "id": "S24",
+      "name": "客户隐私保护认证",
+      "category": "S",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "隐私保护相关认证或合规（ISO27001等）",
+      "keywords": ["ISO27001", "隐私保护", "信息安全", "GDPR", "个人信息保护"],
+      "extraction_rule": "提取认证名称、合规声明、保护措施",
+      "example": "通过ISO27001信息安全管理体系认证",
+      "positive_examples": [
+        "通过ISO27001认证，建立个人信息保护体系",
+        "获得ISO27001认证，合规处理用户数据"
+      ],
+      "negative_examples": [
+        "未披露隐私保护认证",
+        "仅提及保护用户信息，未说明认证情况"
+      ]
+    },
+    {
+      "id": "G01",
+      "name": "独立董事占比",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "独立董事占董事会总席位比例",
+      "keywords": ["独立董事", "独立董事占比", "董事会构成"],
+      "extraction_rule": "提取独立董事人数/董事总数",
+      "example": "42.9%",
+      "positive_examples": [
+        "独立董事6人，占董事会42.9%",
+        "董事会14人中独立董事6人，占比42.9%"
+      ],
+      "negative_examples": [
+        "未披露独立董事数量",
+        "仅提及董事会规模，未说明独立董事占比"
+      ]
+    },
+    {
+      "id": "G02",
+      "name": "女性董事占比",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "女性董事占董事会比例",
+      "keywords": ["女性董事", "董事会女性", "女性占比"],
+      "extraction_rule": "提取女性董事数量/董事总数",
+      "example": "28.6%",
+      "positive_examples": [
+        "女性董事4人，占董事会28.6%",
+        "董事会性别多样性：女性4人（28.6%）"
+      ],
+      "negative_examples": [
+        "未披露女性董事数量",
+        "仅提及重视女性参与，未提供数据"
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "ESG委员会设立情况",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "是否设立ESG/可持续发展相关委员会",
+      "keywords": ["ESG委员会", "可持续发展委员会", "战略委员会", "社会责任委员会"],
+      "extraction_rule": "提取是否设立、设立时间、职责范围",
+      "example": "董事会下设ESG委员会，负责审议ESG战略与目标",
+      "positive_examples": [
+        "2023年设立ESG委员会，每季度召开会议审议ESG议题",
+        "董事会下设战略与ESG委员会，负责可持续发展相关决策"
+      ],
+      "negative_examples": [
+        "未设立ESG专门委员会",
+        "ESG事项由现有委员会兼管，未明确职责"
+      ]
+    },
+    {
+      "id": "G04",
+      "name": "ESG会议召开次数",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "次",
+      "description": "年度ESG相关会议次数",
+      "keywords": ["ESG会议", "审议ESG", "讨论ESG", "审议可持续发展"],
+      "extraction_rule": "提取会议次数，区分董事会/管理层会议",
+      "example": "4 次",
+      "positive_examples": [
+        "ESG委员会召开会议4次，审议重要ESG议题",
+        "年度ESG相关会议：董事会3次+管理层5次"
+      ],
+      "negative_examples": [
+        "未披露ESG会议次数",
+        "仅提及委员会成立，未说明会议情况"
+      ]
+    },
+    {
+      "id": "G05",
+      "name": "高管薪酬总额",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "万元",
+      "description": "年度高管团队薪酬总金额",
+      "keywords": ["高管薪酬", "董事薪酬", "监事薪酬", "管理层薪酬"],
+      "extraction_rule": "提取总额或人均值，注意披露范围",
+      "example": "1,250 万元",
+      "positive_examples": [
+        "高管团队年度薪酬总额1,250万元，人均208万元",
+        "董事、监事、高管薪酬合计：1,250万元"
+      ],
+      "negative_examples": [
+        "未披露高管薪酬总额",
+        "仅披露薪酬政策，未提供具体金额"
+      ]
+    },
+    {
+      "id": "G06",
+      "name": "薪酬与ESG挂钩比例",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "ESG绩效占高管薪酬权重",
+      "keywords": ["薪酬挂钩", "绩效挂钩", "ESG薪酬", "激励挂钩"],
+      "extraction_rule": "提取挂钩比例或描述",
+      "example": "20%",
+      "positive_examples": [
+        "高管薪酬中ESG绩效占比20%，与安全、环保指标挂钩",
+        "绩效薪酬中20%与ESG考核结果挂钩"
+      ],
+      "negative_examples": [
+        "ESG绩效未与薪酬挂钩",
+        "仅提及重视ESG，未说明薪酬挂钩机制"
+      ]
+    },
+    {
+      "id": "G07",
+      "name": "反腐败培训覆盖率",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "接受反腐败培训员工占比",
+      "keywords": ["反腐败培训", "廉洁培训", "合规培训", "反腐教育"],
+      "extraction_rule": "提取培训覆盖率百分比",
+      "example": "100%",
+      "positive_examples": [
+        "反腐败培训覆盖率100%，全年开展培训25场",
+        "廉洁教育覆盖全部员工，参训率100%"
+      ],
+      "negative_examples": [
+        "未披露反腐败培训覆盖率",
+        "仅提及合规要求，未说明培训情况"
+      ]
+    },
+    {
+      "id": "G08",
+      "name": "反贿赂政策覆盖率",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "反腐败政策制定与实施情况",
+      "keywords": ["反贿赂", "反腐败", "廉洁政策", "反商业贿赂"],
+      "extraction_rule": "提取政策名称、范围、执行情况",
+      "example": "制定《反商业贿赂管理办法》，覆盖全体员工及供应商",
+      "positive_examples": [
+        "制定《反腐败与反商业贿赂政策》，覆盖全员及供应链合作伙伴",
+        "实施反贿赂政策，员工和供应商均签署廉洁承诺书"
+      ],
+      "negative_examples": [
+        "未制定专门反贿赂政策",
+        "仅提及遵守法律，未说明具体政策"
+      ]
+    },
+    {
+      "id": "G09",
+      "name": "风险管理体系认证",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "风险管理相关认证与体系",
+      "keywords": ["ISO31000", "风险管理体系", "风险管理框架", "内控体系"],
+      "extraction_rule": "提取认证名称、覆盖范围",
+      "example": "建立全面风险管理体系，通过ISO31000认证",
+      "positive_examples": [
+        "建立三道防线风险管理体系，通过ISO31000认证",
+        "风险管理体系覆盖全业务，符合COSO框架要求"
+      ],
+      "negative_examples": [
+        "未披露风险管理体系认证",
+        "仅提及风险控制，未说明体系化程度"
+      ]
+    },
+    {
+      "id": "G10",
+      "name": "内部控制缺陷数量",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "个",
+      "description": "年度内控审计发现的缺陷数量",
+      "keywords": ["内控缺陷", "内部控制", "内控审计", "缺陷整改"],
+      "extraction_rule": "提取缺陷数量，区分一般/重要/重大",
+      "example": "3 个（均为一般缺陷）",
+      "positive_examples": [
+        "内控审计发现缺陷3个，均为一般缺陷，已全部整改",
+        "内控缺陷：一般缺陷3个，无重要或重大缺陷"
+      ],
+      "negative_examples": [
+        "未披露内控缺陷情况",
+        "仅提及内控体系运行，未说明审计结果"
+      ]
+    },
+    {
+      "id": "G11",
+      "name": "重大违规事件次数",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "次",
+      "description": "年度重大违法违规事件次数",
+      "keywords": ["重大违规", "监管处罚", "违法事件", "处罚决定"],
+      "extraction_rule": "提取事件数量及类型",
+      "example": "0 次",
+      "positive_examples": [
+        "报告期内无重大违法违规事件",
+        "重大违规事件：0次，连续3年合规经营"
+      ],
+      "negative_examples": [
+        "未披露违规事件情况",
+        "发生违规事件但未在报告中披露"
+      ]
+    },
+    {
+      "id": "G12",
+      "name": "股东大会出席率",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "%",
+      "description": "股东参与股东大会的比例",
+      "keywords": ["股东大会", "股东出席", "参与率", "投票率"],
+      "extraction_rule": "提取出席率或投票率",
+      "example": "78.5%",
+      "positive_examples": [
+        "股东大会出席率78.5%，代表72%表决权",
+        "股东参与率：78.5%"
+      ],
+      "negative_examples": [
+        "未披露股东大会出席率",
+        "仅提及会议召开，未说明参与情况"
+      ]
+    },
+    {
+      "id": "G13",
+      "name": "信息披露合规率",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "信息披露及时性与准确性评价",
+      "keywords": ["信息披露", "定期报告", "临时公告", "披露合规"],
+      "extraction_rule": "提取披露情况、延期说明、监管评价",
+      "example": "按时披露定期报告，无监管函件",
+      "positive_examples": [
+        "按时披露定期报告及临时公告，无监管问询或处罚",
+        "信息披露评级：A类，无延期或更正"
+      ],
+      "negative_examples": [
+        "发生信息披露延期",
+        "收到监管问询函但未在报告中说明"
+      ]
+    },
+    {
+      "id": "G14",
+      "name": "ESG战略制定",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "是否制定ESG战略及规划",
+      "keywords": ["ESG战略", "可持续发展战略", "ESG规划", "ESG目标"],
+      "extraction_rule": "提取战略内容、制定时间、目标",
+      "example": "制定《2025-2030可持续发展战略》，设定碳中和目标",
+      "positive_examples": [
+        "制定《2025-2030ESG战略》，明确五大领域24项目标",
+        "发布可持续发展战略，设定2030年ESG目标"
+      ],
+      "negative_examples": [
+        "未制定系统性ESG战略",
+        "仅提及ESG理念，未形成战略规划"
+      ]
+    },
+    {
+      "id": "G15",
+      "name": "ESG第三方审核",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "ESG报告是否经第三方审核",
+      "keywords": ["第三方审核", "独立鉴证", "外部审计", "鉴证报告"],
+      "extraction_rule": "提取审核机构、审核意见、审核范围",
+      "example": "报告经安永会计师事务所鉴证，出具有限保证报告",
+      "positive_examples": [
+        "报告经安永会计师事务所鉴证，出具有限保证意见",
+        "第三方鉴证：德勤出具合理保证报告"
+      ],
+      "negative_examples": [
+        "未经第三方审核",
+        "仅进行内部复核，未获取外部鉴证"
+      ]
+    },
+    {
+      "id": "G16",
+      "name": "利益相关方沟通次数",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "次",
+      "description": "年度利益相关方沟通活动次数",
+      "keywords": ["利益相关方", "沟通会", "座谈会", "调研访谈"],
+      "extraction_rule": "提取活动次数，区分类型",
+      "example": "12 次",
+      "positive_examples": [
+        "开展利益相关方沟通12次，覆盖股东、客户、社区等8类群体",
+        "利益相关方沟通：投资者4次+社区3次+客户5次"
+      ],
+      "negative_examples": [
+        "未披露利益相关方沟通情况",
+        "仅提及重视沟通，未提供活动数据"
+      ]
+    },
+    {
+      "id": "G17",
+      "name": "税务贡献总额",
+      "category": "G",
+      "type": "Quantitative",
+      "unit": "万元",
+      "description": "年度缴纳税费总额",
+      "keywords": ["纳税总额", "税费贡献", "税收", "缴纳税费"],
+      "extraction_rule": "提取总金额，区分税种",
+      "example": "12,500 万元",
+      "positive_examples": [
+        "年度缴纳税费12,500万元，其中企业所得税8,000万元",
+        "税费贡献总额：1.25亿元"
+      ],
+      "negative_examples": [
+        "未披露纳税总额",
+        "仅提及依法纳税，未提供金额数据"
+      ]
+    },
+    {
+      "id": "G18",
+      "name": "董事会ESG专业背景",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "董事会成员ESG相关专业背景或经验",
+      "keywords": ["ESG专业", "可持续背景", "环境专业", "社会责任经验"],
+      "extraction_rule": "提取董事ESG相关背景描述、人数",
+      "example": "3名董事具有环境工程、可持续发展等相关专业背景",
+      "positive_examples": [
+        "董事会中3人具有ESG相关专业背景，2人持有CFA ESG证书",
+        "董事会成员具备ESG相关专业经验：环保2人、社会责任1人"
+      ],
+      "negative_examples": [
+        "未披露董事ESG专业背景",
+        "仅提及董事行业经验，未说明ESG相关知识"
+      ]
+    },
+    {
+      "id": "G19",
+      "name": "游说与政策参与",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "公司参与公共政策游说及行业倡导情况",
+      "keywords": ["游说", "政策参与", "行业协会", "政策倡导", "公共事务"],
+      "extraction_rule": "提取参与机构、议题、透明度",
+      "example": "作为行业协会成员参与环保政策制定，公开披露参与情况",
+      "positive_examples": [
+        "公开披露政策参与情况，重点参与ESG相关法规制定",
+        "通过行业协会参与政策讨论，每年披露参与议题"
+      ],
+      "negative_examples": [
+        "未披露政策参与情况",
+        "仅提及行业参与，未说明具体议题或透明度"
+      ]
+    },
+    {
+      "id": "G20",
+      "name": "税务策略透明度",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "税务政策透明度及税务筹划披露",
+      "keywords": ["税务透明", "税务策略", "税务筹划", "全球税务", "避税"],
+      "extraction_rule": "提取税务政策描述、税率说明、税务筹划原则",
+      "example": "公开税务政策，坚持在业务所在国依法纳税",
+      "positive_examples": [
+        "公开税务政策，承诺在经营所在地依法纳税，不参与激进避税",
+        "披露全球税务策略，有效税率与法定税率差异说明"
+      ],
+      "negative_examples": [
+        "未披露税务策略",
+        "仅提及纳税总额，未说明税务政策或筹划原则"
+      ]
+    },
+    {
+      "id": "G21",
+      "name": "网络安全治理",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "网络安全治理架构与责任",
+      "keywords": ["网络安全", "信息治理", "数据治理", "网络安全委员会", "CISO"],
+      "extraction_rule": "提取治理架构、责任部门、管理制度",
+      "example": "设立网络安全委员会，由首席信息官（CIO）负责",
+      "positive_examples": [
+        "设立网络安全委员会，建立三级安全管理体系",
+        "指定首席信息安全官（CISO），负责网络安全治理"
+      ],
+      "negative_examples": [
+        "未披露网络安全治理架构",
+        "仅提及安全措施，未说明治理责任"
+      ]
+    },
+    {
+      "id": "G22",
+      "name": "ESG绩效考核机制",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "ESG目标设定与绩效考核机制",
+      "keywords": ["ESG考核", "绩效指标", "KPI", "目标管理", "考核体系"],
+      "extraction_rule": "提取考核对象、指标、权重、结果应用",
+      "example": "将ESG指标纳入各部门绩效考核，权重占比15%",
+      "positive_examples": [
+        "建立ESG绩效考核体系，各部门设定年度ESG KPI并考核",
+        "ESG指标纳入高管及部门负责人考核，权重10-20%"
+      ],
+      "negative_examples": [
+        "未建立ESG绩效考核机制",
+        "仅提及ESG目标，未说明考核办法"
+      ]
+    },
+    {
+      "id": "G23",
+      "name": "举报与投诉机制",
+      "category": "G",
+      "type": "Qualitative",
+      "unit": "",
+      "description": "举报渠道、保密性及处理机制",
+      "keywords": ["举报机制", " whistleblower ", "举报渠道", "投诉处理", "保密"],
+      "extraction_rule": "提取渠道类型、保密承诺、处理流程、处理数量",
+      "example": "建立匿名举报热线和平台，全年处理举报12件，均保密处理",
+      "positive_examples": [
+        "开通多渠道举报平台（热线、邮件、在线），全年处理举报15件，保护举报人隐私",
+        "建立举报保护机制，全年收到举报12件，已全部调查处理"
+      ],
+      "negative_examples": [
+        "未披露举报机制",
+        "仅提及投诉渠道，未说明处理情况或保护措施"
+      ]
+    }
+  ]
+}
