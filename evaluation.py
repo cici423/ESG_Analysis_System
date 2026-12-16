@@ -11,6 +11,7 @@ import numpy as np
 from pathlib import Path
 from typing import Dict, List, Tuple
 from datetime import datetime
+from project_paths import INDICATOR_FILE
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -18,7 +19,7 @@ warnings.filterwarnings('ignore')
 class ESGEvaluator:
     """ESG评测器类"""
     
-    def __init__(self, df: pd.DataFrame, indicator_file: str = r"C:\Users\86130\Desktop\ESG_Analysis_System\esg_indicator_system_优化版72个指标.json"):
+    def __init__(self, df: pd.DataFrame, indicator_file: str | Path = INDICATOR_FILE):
         """
         初始化评测器
         

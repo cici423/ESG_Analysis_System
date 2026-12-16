@@ -1,0 +1,23 @@
+# Python bytecode, caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# macOS metadata
+.DS_Store
+._*
+__MACOSX/
+
+# Extracted data and local analysis exports
+/ESG_Extracted/
+/ESG_算法评测报告.md
+/coverage_radar.html
+/coverage_heatmap.html
+/dimension_trend.html
+/indicator_coverage_bar.html
+/company_comparison_table.html
+/missing_data_analysis.html
+/coverage_distribution.html
+/dimension_comparison_box.html

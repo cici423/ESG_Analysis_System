@@ -16,6 +16,7 @@ from plotly.subplots import make_subplots
 import plotly.figure_factory as ff
 from pathlib import Path
 from typing import Dict, List, Optional
+from project_paths import INDICATOR_FILE
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -166,7 +167,7 @@ class ESGVisualizer:
             y=coverage_matrix.index,
             colorscale='RdYlGn',
             colorbar=dict(title='覆盖率 (%)'),
-            hoverongestcols=False,
+            hoverongaps=False,
             hovertemplate='指标: %{y}<br>公司: %{x}<br>覆盖率: %{z:.1f}%<extra></extra>'
         ))
         
@@ -598,10 +599,8 @@ class ESGVisualizer:
         """创建指标名称对照表"""
         try:
             import json
-            # 使用项目中实际的指标文件路径
-            indicator_file = r"C:\Users\86130\Desktop\ESG_Analysis_System\esg_indicator_system_优化版72个指标.json"
             
-            with open(indicator_file, 'r', encoding='utf-8') as f:
+            with INDICATOR_FILE.open(encoding='utf-8') as f:
                 system = json.load(f)
             
             records = []
@@ -624,7 +623,7 @@ class ESGVisualizer:
                 return pd.DataFrame({"提示": ["指标字典为空"]})
                 
         except FileNotFoundError:
-            print(f"[ERROR] Indicator file not found: {indicator_file}")
+            print(f"[ERROR] Indicator file not found: {INDICATOR_FILE}")
             return pd.DataFrame({"提示": ["指标字典文件未找到"]})
         except Exception as e:
             print(f"[ERROR] Failed to load indicator dictionary: {e}")

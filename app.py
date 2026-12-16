@@ -11,6 +11,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+from project_paths import PROJECT_ROOT
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -89,20 +90,18 @@ def load_data():
     """加载ESG数据"""
     from data_loader import ESGDataLoader
     
-    loader = ESGDataLoader(data_dir="ESG_Extracted", 
-                           indicator_file=r"C:\Users\86130\Desktop\ESG_Analysis_System\esg_indicator_system_优化版72个指标.json")
-    
-    # 检查是否有主数据文件
-    import os
-    if os.path.exists("master_data.csv"):
-        df = pd.read_csv("master_data.csv")
+    loader = ESGDataLoader()
+    master_data = PROJECT_ROOT / "master_data.csv"
+
+    if master_data.is_file():
+        df = pd.read_csv(master_data)
         print(f"Loaded master data: {df.shape}")
     else:
         # 如果没有主数据文件，重新加载
-        df = loader.load_all_reports()
+        loader.load_indicators()
+        loader.load_all_reports()
         df = loader.clean_data()
-        loader.save_master_data()
-        df = loader.master_df
+        loader.save_master_csv(master_data)
     
     return df, loader
 
@@ -111,9 +110,7 @@ def load_data():
 def create_evaluator(df):
     """创建评测器"""
     from evaluation import ESGEvaluator
-    evaluator = ESGEvaluator(df, 
-                            indicator_file=r"C:\Users\86130\Desktop\ESG_Analysis_System\esg_indicator_system_优化版72个指标.json")
-    return evaluator
+    return ESGEvaluator(df)
 
 
 @st.cache_data
@@ -330,7 +327,7 @@ def main():
             # 只显示关键列，表格更清晰
             display_cols = ['指标ID', '指标名称', '维度', '类型', '单位']
             if not indicator_dict.empty and all(col in indicator_dict.columns for col in display_cols):
-                st.dataframe(indicator_dict[display_cols], use_container_width=True, height=300)
+                st.dataframe(indicator_dict[display_cols], width="stretch", height=300)
             else:
                 st.info("指标字典为空或缺少必需列")
         except Exception as e:
@@ -347,7 +344,7 @@ def main():
             if len(filtered_df) > 0:
                 top_companies = filtered_df.nlargest(5, 'coverage_rate')['company_name'].tolist()
                 radar_fig = visualizer.create_coverage_radar(companies=top_companies)
-                st.plotly_chart(radar_fig, use_container_width=True, key="dashboard_radar_chart")
+                st.plotly_chart(radar_fig, width="stretch", key="dashboard_radar_chart")
             else:
                 st.info("请先选择公司")
         
@@ -355,7 +352,7 @@ def main():
             st.subheader("覆盖率分布")
             if len(filtered_df) > 0:
                 dist_fig = visualizer.create_coverage_distribution_chart()
-                st.plotly_chart(dist_fig, use_container_width=True, key="dashboard_coverage_histogram")
+                st.plotly_chart(dist_fig, width="stretch", key="dashboard_coverage_histogram")
             else:
                 st.info("请先选择公司")
         
@@ -365,7 +362,7 @@ def main():
         st.subheader("指标覆盖率 TOP 20")
         if len(filtered_df) > 0:
             indicator_fig = visualizer.create_indicator_coverage_bar_chart(top_n=20)
-            st.plotly_chart(indicator_fig, use_container_width=True, key="dashboard_indicator_bar_chart")
+            st.plotly_chart(indicator_fig, width="stretch", key="dashboard_indicator_bar_chart")
         else:
             st.info("请先选择公司")
         
@@ -373,7 +370,7 @@ def main():
         st.subheader("各维度覆盖率分布")
         if len(filtered_df) > 0:
             box_fig = visualizer.create_dimension_comparison_box_plot()
-            st.plotly_chart(box_fig, use_container_width=True, key="dashboard_dimension_box_plot")
+            st.plotly_chart(box_fig, width="stretch", key="dashboard_dimension_box_plot")
         else:
             st.info("请先选择公司")
     
@@ -385,7 +382,7 @@ def main():
             # ESG维度对比
             st.subheader("ESG维度覆盖率对比")
             comparison_fig = visualizer.create_coverage_radar(companies=filtered_df['company_name'].tolist()[:5])
-            st.plotly_chart(comparison_fig, use_container_width=True, key="comparison_radar_chart")
+            st.plotly_chart(comparison_fig, width="stretch", key="comparison_radar_chart")
             
             # 详细对比表
             st.subheader("详细对比表")
@@ -396,7 +393,7 @@ def main():
             comparison_table = visualizer.create_company_comparison_table(filtered_df, max_indicators=num_cols)
             
             if not comparison_table.empty:
-                st.dataframe(comparison_table, use_container_width=True, height=600)
+                st.dataframe(comparison_table, width="stretch", height=600)
                 
                 # 显示表格统计信息
                 st.info(f"显示 {len(comparison_table)} 家公司，{len(comparison_table.columns) - 3} 个指标")
@@ -413,12 +410,12 @@ def main():
             # 年份趋势
             st.subheader("年份覆盖率趋势")
             trend_fig = visualizer.create_dimension_trend_chart()
-            st.plotly_chart(trend_fig, use_container_width=True, key="trend_year_chart")
+            st.plotly_chart(trend_fig, width="stretch", key="trend_year_chart")
             
             # 维度趋势
             st.subheader("维度覆盖率分布趋势")
             dimension_fig = visualizer.create_dimension_trend_chart()
-            st.plotly_chart(dimension_fig, use_container_width=True, key="trend_dimension_chart")
+            st.plotly_chart(dimension_fig, width="stretch", key="trend_dimension_chart")
         else:
             st.info("请先选择公司进行分析")
     
@@ -435,12 +432,12 @@ def main():
             if dimension_code != 'ALL':
                 st.subheader(f"{dimension_code}维度指标覆盖率热力图")
                 heatmap_fig = visualizer.create_coverage_heatmap(dimension=dimension_code)
-                st.plotly_chart(heatmap_fig, use_container_width=True, key="dimension_heatmap_chart")
+                st.plotly_chart(heatmap_fig, width="stretch", key="dimension_heatmap_chart")
             
             # 数据可用性分析
             st.subheader("数据可用性分析")
             availability_fig = visualizer.create_missing_data_analysis()
-            st.plotly_chart(availability_fig, use_container_width=True, key="dimension_availability_chart")
+            st.plotly_chart(availability_fig, width="stretch", key="dimension_availability_chart")
             
             # 维度统计
             st.subheader("维度统计")
@@ -481,7 +478,7 @@ def main():
             # 显示筛选后的数据
             st.dataframe(
                 filtered_df,
-                use_container_width=True,
+                width="stretch",
                 height=600
             )
             

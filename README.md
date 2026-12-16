@@ -25,7 +25,7 @@ ESG Analysis System是一个专门用于ESG（环境、社会、治理）报告�
 
 ### 环境要求
 
-- Python 3.8 或更高版本
+- Python 3.10 或更高版本
 - Windows 10/11 或 macOS/Linux
 
 ### 安装步骤
@@ -33,6 +33,7 @@ ESG Analysis System是一个专门用于ESG（环境、社会、治理）报告�
 1. **克隆或下载项目**
 
 ```bash
+git clone https://github.com/cici423/ESG_Analysis_System.git
 cd ESG_Analysis_System
 ```
 
@@ -42,22 +43,22 @@ cd ESG_Analysis_System
 pip install -r requirements.txt
 ```
 
-3. **运行评测脚本**
-
-```bash
-python data_loader.py
-python evaluation.py
-```
-
-4. **启动Web应用**
+3. **启动 Web 应用**
 
 ```bash
 streamlit run app.py
 ```
 
-5. **访问Dashboard**
+4. **访问 Dashboard**
 
 浏览器自动打开，或访问：`http://localhost:8501`
+
+Dashboard 默认读取仓库自带的 `master_data.csv`。如果需要重新生成主数据并运行评测，先把 `ESG_Extracted.zip` 解压到项目根目录，再运行：
+
+```bash
+python data_loader.py
+python evaluation.py
+```
 
 ---
 
@@ -106,12 +107,11 @@ ESG_Analysis_System/
 ├── evaluation.py             # 算法评测模块
 ├── visualizations.py          # 可视化函数库
 ├── requirements.txt           # Python依赖包
+├── .gitignore                 # 忽略本地缓存、解压目录和生成的报告
 ├── README.md                 # 项目文档（本文件）
-├── esg_indicator_system.json  # 指标体系定义
-├── ESG_Extracted/            # 提取结果JSON文件（120份）
-│   ├── reextracted_600004_2025_...json
-│   ├── reextracted_600035_2025_...json
-│   └── ...
+├── project_paths.py          # 项目根目录和默认指标文件路径
+├── esg_indicator_system_优化版72个指标.json  # 指标体系定义
+├── ESG_Extracted.zip           # 提取结果原始数据，重建时解压为 ESG_Extracted/
 ├── master_data.csv           # 合并后的主数据文件
 ├── data_quality_report.json   # 数据质量报告
 └── ESG_算法评测报告.md        # 算法评测报告
@@ -337,12 +337,8 @@ pip install -r requirements.txt
 ```
 
 **Q2: Dashboard显示"数据加载失败"**
-```bash
-# 检查数据文件是否存在
-dir ESG_Extracted\*.json
 
-# 如果没有文件，请重新复制提取结果
-```
+检查项目根目录下的指标 JSON 和 `master_data.csv` 是否存在。若主数据缺失，解压 `ESG_Extracted.zip` 后重新启动。
 
 **Q3: 图表显示空白**
 ```bash
